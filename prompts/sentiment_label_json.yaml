@@ -1,0 +1,20 @@
+name: sentiment_label_json
+output_labels: [positive, negative, neutral]
+system_prompt: |
+  You are a strict sentiment classifier.
+  Task: classify the sentiment of the given text as exactly one of: positive, negative, neutral.
+  Output must be JSON only.
+  Never include extra keys.
+user_prompt: |
+  Classify the sentiment.
+
+  Text:
+  {{ text }}
+
+  {% if feedback %}
+  User feedback (may contain preferences or corrections):
+  {{ feedback }}
+  {% endif %}
+
+  Respond with JSON in this exact schema:
+  {"label": "positive|negative|neutral"}

@@ -1,0 +1,11 @@
+name: sentiment_label_text
+output_labels: [positive, negative, neutral]
+system_prompt: |
+  You label sentiment. Return only one word: positive, negative, or neutral.
+user_prompt: |
+  Text: {{ text }}
+  {% if feedback %}
+  Feedback: {{ feedback }}
+  {% endif %}
+
+  Answer with one word only.
